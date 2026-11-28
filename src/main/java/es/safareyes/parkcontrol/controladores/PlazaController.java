@@ -33,14 +33,8 @@ public class PlazaController {
 
     // POST 3
     @PostMapping
-    public void crearNuevaPlaza(
-            @RequestParam(name = "numero") Integer numero,
-            @RequestParam(name = "planta") Integer planta,
-            @RequestParam(name = "tipo") TipoPlaza tipo,
-            @RequestParam(name = "estado") EstadoPlaza estado
-            ) {
-        CrearNuevaPlazaDTO plazaDTO = new CrearNuevaPlazaDTO(numero, planta, tipo, estado);
-        service.crearNuevaPlaza(plazaDTO);
+    public void crearNuevaPlaza(@RequestBody CrearNuevaPlazaDTO dto) {
+        service.crearNuevaPlaza(dto);
     }
 
     // PATCH 4
@@ -49,6 +43,7 @@ public class PlazaController {
         service.bloquearPlaza(id);
         Plaza plaza = service.consultarPlazaPorId(id);
 
+        // Regla si la plaza está ocupada no se puede bloquear
         if (plaza.getEstado() == EstadoPlaza.OCUPADA) {
             throw new ReglaNegocio("No se puede bloquear una plaza ocupada");
         }
@@ -83,14 +78,14 @@ public class PlazaController {
             @RequestParam TipoPlaza tipo
             ){
         return service.consultarPlazasDisponibles(planta, tipo);
-    };
+    }
 
     @GetMapping("/planta/{planta}")
     public List<Plaza> consultarPlazasPorPlanta(@PathVariable Integer planta) {
         return service.consultarPlazasPorPlanta(planta);
     }
 
-    @GetMapping
+    @GetMapping("/admin")
     public ResponseEntity<Page<Plaza>> consultarPlazasTipoPlaza(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size

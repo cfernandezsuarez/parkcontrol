@@ -18,6 +18,7 @@ public class AbonadoController {
 
     private AbonadoService service;
 
+    // POST 14
     @PostMapping
     public ResponseEntity<String> altaDeAbonado(@Valid @RequestBody CrearAbonadoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.altaDeAbonado(request));

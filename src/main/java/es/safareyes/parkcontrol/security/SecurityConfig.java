@@ -45,7 +45,7 @@ public class SecurityConfig {
                         // ==========================================
                         // 1. RUTAS PÚBLICAS (sin token)
                         // ==========================================
-                        .requestMatchers("/auth/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/**").permitAll()
 
                         // Plazas (consulta pública)
                         .requestMatchers(HttpMethod.GET,

@@ -17,6 +17,7 @@ public class PromocionController {
 
     private PromocionService service;
 
+    // GET 13
     @GetMapping
     public ResponseEntity<List<PromocionResponse>> obtenerCatalogo() {
         return ResponseEntity.ok(service.obtenerCatalogo());

@@ -70,6 +70,7 @@ public class TicketController {
         return ResponseEntity.ok(service.obtenerMisTickets(authentication.getName(), esAbonado, estado, precioMin, precioMax, minutosMin, minutosMax, page, size));
     }
 
+    // GET 12
     @GetMapping("{id}")
     public ResponseEntity<TicketDetalleResponse> obtenerDetalleTicket(
             @PathVariable(name = "id") Integer id,

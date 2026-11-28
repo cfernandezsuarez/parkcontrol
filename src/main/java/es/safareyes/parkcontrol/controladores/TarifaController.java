@@ -22,14 +22,7 @@ public class TarifaController {
 
     // POST 6
     @PostMapping
-    public void crearNuevaTarifa(
-            @RequestParam(name = "nombre") String nombre,
-            @RequestParam(name = "topeMaximo") Integer topeMaximo,
-            @RequestParam(name = "fecha")LocalDateTime fecha,
-            @RequestParam(name = "minCortesia") Integer minCortesia,
-            @RequestParam(name = "precio")BigDecimal precio
-            ) {
-        CrearNuevaTarifaDTO dto = new CrearNuevaTarifaDTO(nombre, topeMaximo, fecha, minCortesia, precio);
+    public void crearNuevaTarifa(@RequestBody CrearNuevaTarifaDTO dto) {
         service.crearNuevaTarifa(dto);
     }
 

@@ -22,6 +22,7 @@ public class InformeController {
 
     private InformeService service;
 
+    // GET 15
     @GetMapping("/recaudacion")
     public ResponseEntity<List<RecaudacionDiaResponse>> obtenerRecaudacionDia(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
@@ -30,6 +31,7 @@ public class InformeController {
         return ResponseEntity.ok(service.obtenerRecaudacionDia(desde, hasta));
     }
 
+    // GET 16
     @GetMapping("/ocupacion")
     public ResponseEntity<List<OcupacionPlantaResponse>> obtenerOcupacion() {
         return ResponseEntity.ok(service.obtenerOcupacionPorPlanta());

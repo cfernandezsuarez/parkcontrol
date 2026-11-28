@@ -109,16 +109,9 @@ public class TestRepositorios {
 
         List<OcupacionPlantaResponse> ocupacion = plazaRepository.ocupacionPorPlanta();
 
-        Double estanciaMedia = ticketRepository.estanciaMediaMinutos();
+        List<EstanciaMediaPlantaDTO> estanciaMedia = ticketRepository.estanciaMediaMinutos();
 
-        Long estanciaMediaInteger = estanciaMedia != null ? Math.round(estanciaMedia) : 0L;
-
-        List<OcupacionPlantaResponse> ocupacionConEstancia = ocupacion.stream().map(o -> new OcupacionPlantaResponse(
-                    o.planta(),
-                    o.ocupadas(),
-                    estanciaMediaInteger
-            )).toList();
-
+        List<EstanciaMediaPlantaDTO> estanciaMediaInteger = estanciaMedia;
 
     }
 

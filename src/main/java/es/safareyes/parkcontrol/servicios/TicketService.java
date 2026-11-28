@@ -1,6 +1,7 @@
 package es.safareyes.parkcontrol.servicios;
 
 import es.safareyes.parkcontrol.conversores.TicketMapper;
+import es.safareyes.parkcontrol.dtos.CalculoCobro;
 import es.safareyes.parkcontrol.dtos.request.AplicarDescuentoRequest;
 import es.safareyes.parkcontrol.dtos.request.PagarTicketRequest;
 import es.safareyes.parkcontrol.dtos.response.*;
@@ -216,9 +217,6 @@ public class TicketService {
         return new CalculoCobro(minutosTotales, minutosDescuento, esAbonado, minutosCobrados, importe);
     }
 
-    private record CalculoCobro(long minutosTotales, int minutosDescuento, boolean esAbonado,
-                                long minutosCobrados, BigDecimal importe) {}
-
     private BigDecimal calcularImporteFinal(long minutos, long minutosCobrados, Tarifa tarifa) {
 
         BigDecimal importe = BigDecimal.valueOf(minutosCobrados).multiply(tarifa.getPrecio());
@@ -255,10 +253,6 @@ public class TicketService {
                 throw new ReglaNegocio("No tienes permiso para ver este ticket");
             }
         }
-
-        List<DescuentoDetalleDTO> descuentos = promocionRepository
-                .findPromocionesByTicket(idTicket).stream()
-                .map(p -> new DescuentoDetalleDTO(p.getNombre(), p.getMinDescuento())).toList();
 
         return ticketMapper.toDetalleDto(ticket);
     }
