@@ -3,6 +3,8 @@ package es.safareyes.parkcontrol.servicios;
 import es.safareyes.parkcontrol.dtos.EstanciaMediaPlantaDTO;
 import es.safareyes.parkcontrol.dtos.response.OcupacionPlantaResponse;
 import es.safareyes.parkcontrol.dtos.response.RecaudacionDiaResponse;
+import es.safareyes.parkcontrol.exceptions.ElementoNoEncontrado;
+import es.safareyes.parkcontrol.exceptions.ReglaNegocio;
 import es.safareyes.parkcontrol.repositorios.IPlazaRepository;
 import es.safareyes.parkcontrol.repositorios.ITicketRepository;
 import lombok.AllArgsConstructor;
@@ -28,7 +30,17 @@ public class InformeService {
         LocalDateTime horaInicio = desde.atStartOfDay();
         LocalDateTime horaFin = hasta.atTime(23, 59, 59);
 
-        return repository.recaudacionPorDia(horaInicio, horaFin);
+        if (horaInicio.isAfter(horaFin)) {
+            throw new ReglaNegocio("La hora de inicio no puede ser posterior a la hora de fin");
+        }
+
+        List<RecaudacionDiaResponse> recaudaciones = repository.recaudacionPorDia(horaInicio, horaFin);
+
+        if (recaudaciones.isEmpty()) {
+            throw new ElementoNoEncontrado("No se encuentran recaudaciones desde el dia " + desde + " hasta " + hasta);
+        }
+
+        return recaudaciones;
     }
 
     public List<OcupacionPlantaResponse> obtenerOcupacionPorPlanta() {

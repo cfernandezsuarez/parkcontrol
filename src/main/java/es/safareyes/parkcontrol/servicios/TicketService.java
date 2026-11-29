@@ -152,9 +152,15 @@ public class TicketService {
 
             Abonado abonado = abonadoRepository.findById(idAbonado).orElseThrow(() -> new ElementoNoEncontrado("No se encuentra el abonado"));
 
-            return repository.ticketsPorAbonado(
+            Page<TicketAbonadoResponse> tickets = repository.ticketsPorAbonado(
                     abonado, estado, precioMin, precioMax, minutosMin, minutosMax, pageable
             ).map(t -> ticketMapper.toAbonadoDto(t));
+
+            if (tickets.isEmpty()) {
+                throw new ElementoNoEncontrado("No existen tickets para el usuario " + nombreUsuario);
+            } else {
+                return tickets;
+            }
 
         } else {
             return repository.todosLosTickets(

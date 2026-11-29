@@ -68,11 +68,11 @@ create table if not exists ticket_abonado (
 
 -- 1. TARIFAS
 INSERT INTO tarifa (nombre, tope_maximo, fecha, min_cortesia, precio) VALUES
-    ('Básica', 60, 2026-11-17 19:01:41.263523, 15, 0.05),
-    ('Estándar', 120, 2026-11-03 19:01:41.263000, 20, 0.06),
-    ('Extendida', 240, 2026-11-02 19:01:41.263000, 30, 0.02),
-    ('Jornada', 480, 2026-11-01 19:01:41.263000, 45, 0.03),
-    ('Día', 1440, 2026-11-05 17:01:41.263000, 60, 0.1);
+    ('Básica', 60, '2026-11-17 19:01:41.263523', 15, 0.05),
+    ('Estándar', 120, '2026-11-03 19:01:41.263000', 20, 0.06),
+    ('Extendida', 240, '2026-11-02 19:01:41.263000', 30, 0.02),
+    ('Jornada', 480, '2026-11-01 19:01:41.263000', 45, 0.03),
+    ('Día', 1440, '2026-11-05 17:01:41.263000', 60, 0.1);
 
 -- 2. PLAZAS (200 en total: 28 ocupadas, 10 bloqueadas, 162 libres)
 INSERT INTO plaza (numero, planta, tipo, estado) VALUES

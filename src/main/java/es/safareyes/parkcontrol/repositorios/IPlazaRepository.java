@@ -52,5 +52,7 @@ public interface IPlazaRepository extends JpaRepository<Plaza, Integer> {
 
     long countByPlanta(Integer planta);
 
+    boolean existsByNumero(Integer numero);
+
     List<Plaza> findByPlantaOrderByNumeroAsc(Integer planta);
 }

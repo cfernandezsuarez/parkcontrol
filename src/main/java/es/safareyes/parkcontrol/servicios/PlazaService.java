@@ -3,6 +3,7 @@ package es.safareyes.parkcontrol.servicios;
 import es.safareyes.parkcontrol.dtos.request.CrearNuevaPlazaDTO;
 import es.safareyes.parkcontrol.dtos.PlazasOcupacionDTO;
 import es.safareyes.parkcontrol.exceptions.ElementoNoEncontrado;
+import es.safareyes.parkcontrol.exceptions.ReglaNegocio;
 import es.safareyes.parkcontrol.modelos.EstadoPlaza;
 import es.safareyes.parkcontrol.modelos.Plaza;
 import es.safareyes.parkcontrol.modelos.TipoPlaza;
@@ -31,7 +32,13 @@ public class PlazaService {
     }
 
     public Page<Plaza> consultarPlazas(Integer planta, TipoPlaza tipoPlaza, EstadoPlaza estadoPlaza) {
-        return repository.findAllByPlantaAndTipoAndEstado(planta, tipoPlaza, estadoPlaza, PageRequest.of(0, 10));
+        Page<Plaza> plazas = repository.findAllByPlantaAndTipoAndEstado(planta, tipoPlaza, estadoPlaza, PageRequest.of(0, 10));
+
+        if (plazas.isEmpty()) {
+            throw new ElementoNoEncontrado("No existen plazas de la planta " + planta + " de tipo " + tipoPlaza + " y estado " + estadoPlaza);
+        } else {
+            return plazas;
+        }
     }
 
     public PlazasOcupacionDTO consultarPlazasOcupacion() {
@@ -79,7 +86,14 @@ public class PlazaService {
     }
 
     public List<Plaza> consultarPlazasDisponibles(Integer planta, TipoPlaza tipoPlaza) {
-        return repository.plazasLibresPorPlantaTipo(planta, tipoPlaza);
+
+        List<Plaza> plazas = repository.plazasLibresPorPlantaTipo(planta, tipoPlaza);
+
+        if (plazas.isEmpty()) {
+            throw new ElementoNoEncontrado("No existen plazas disponibles para la planta " + planta + " de tipo " + tipoPlaza);
+        } else {
+            return plazas;
+        }
     }
 
     public Long consultarPlazasPorPlantaMaxima(Integer planta) {
@@ -91,6 +105,11 @@ public class PlazaService {
     }
 
     public void crearNuevaPlaza(CrearNuevaPlazaDTO dto) {
+
+        if (repository.existsByNumero(dto.numero())) {
+            throw new ReglaNegocio("Ya existe una plaza con el número " + dto.numero());
+        }
+
         Plaza plaza = new Plaza();
         plaza.setNumero(dto.numero());
         plaza.setPlanta(dto.planta());

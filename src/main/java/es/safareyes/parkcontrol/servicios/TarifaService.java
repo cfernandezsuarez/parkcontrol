@@ -29,6 +29,10 @@ public class TarifaService {
 
     public void crearNuevaTarifa(CrearNuevaTarifaDTO dto) {
 
+        if (repository.existsByNombre(dto.nombre())) {
+            throw new ReglaNegocio("Ya existe una tarifa con el nombre " + dto.nombre());
+        }
+
         Tarifa tarifa = mapper.toEntity(dto);
 
         repository.save(tarifa);

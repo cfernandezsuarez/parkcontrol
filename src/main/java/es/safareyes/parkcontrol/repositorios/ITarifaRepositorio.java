@@ -17,4 +17,6 @@ public interface ITarifaRepositorio extends JpaRepository<Tarifa, Integer> {
     @Query(value = "SELECT t FROM Tarifa t WHERE t.fecha <= :fecha ORDER BY t.fecha DESC LIMIT 1")
     Optional<Tarifa> tarifaVigente(@Param("fecha") LocalDateTime fecha);
 
+    boolean existsByNombre(String nombre);
+
 }
