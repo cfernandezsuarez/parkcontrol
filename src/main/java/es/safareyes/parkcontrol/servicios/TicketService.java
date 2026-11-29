@@ -169,7 +169,7 @@ public class TicketService {
         String matricula = request.matricula().toUpperCase();
 
         Ticket ticket = repository.findByMatriculaAndEstado(matricula, EstadoTicket.ABIERTO)
-                .orElseThrow(() -> new ElementoNoEncontrado("No hay ticket activo para la matrícula."));
+                .orElseThrow(() -> new ElementoNoEncontrado("No hay ticket activo para la matrícula " + matricula));
 
         LocalDateTime horaActual = LocalDateTime.now();
         CalculoCobro cobro = calcularCobro(ticket, horaActual);

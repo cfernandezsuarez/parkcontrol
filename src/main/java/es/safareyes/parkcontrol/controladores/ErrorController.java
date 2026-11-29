@@ -39,7 +39,7 @@ public class ErrorController {
 
     @ExceptionHandler(MatriculaInvalida.class)
     public ProblemDetail matriculaInvalida(MatriculaInvalida e) {
-        return construir(HttpStatus.valueOf(409), "Regla de negocio no cumplida", e.getMessage());
+        return construir(HttpStatus.NOT_FOUND, "Regla de negocio no cumplida", e.getMessage());
     }
 
     @ExceptionHandler(SinPlazasLibres.class)
@@ -49,6 +49,11 @@ public class ErrorController {
 
     @ExceptionHandler(PromocionRepetida.class)
     public ProblemDetail promocionRepetida(PromocionRepetida e) {
+        return construir(HttpStatus.valueOf(409), "Regla de negocio no cumplida", e.getMessage());
+    }
+
+    @ExceptionHandler(ConflictoMatricula.class)
+    public ProblemDetail matriculaTicket(ConflictoMatricula e) {
         return construir(HttpStatus.valueOf(409), "Regla de negocio no cumplida", e.getMessage());
     }
 
