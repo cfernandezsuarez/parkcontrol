@@ -2,6 +2,7 @@ package es.safareyes.parkcontrol.servicios;
 
 import es.safareyes.parkcontrol.conversores.UsuarioMapper;
 import es.safareyes.parkcontrol.dtos.UsuarioDTO;
+import es.safareyes.parkcontrol.dtos.request.ActualizarPerfilDTO;
 import es.safareyes.parkcontrol.dtos.request.LoginRequest;
 import es.safareyes.parkcontrol.dtos.response.LoginResponse;
 import es.safareyes.parkcontrol.exceptions.ReglaNegocio;
@@ -50,12 +51,8 @@ public class UsuarioService implements UserDetailsService {
 
     public LoginResponse login(LoginRequest dto) {
 
-        if (!repository.existsByNombreIgnoreCase(dto.nombre())) {
-            throw new ReglaNegocio("No existe un usuario con ese email.");
-        }
-
-        Usuario usuario = repository
-                .findByNombreIgnoreCase(dto.nombre()).get();
+        Usuario usuario = repository.findByNombreIgnoreCase(dto.nombre())
+                .orElseThrow(() -> new ReglaNegocio("No existe un usuario con ese nombre."));
 
         if(!passwordEncoder.matches(dto.password(), usuario.getPassword())) {
             throw new ReglaNegocio("Contraseña errónea");
@@ -65,6 +62,24 @@ public class UsuarioService implements UserDetailsService {
 
         return new LoginResponse(token);
 
+    }
+
+    public String actualizarPerfil(String identificador, ActualizarPerfilDTO dto) {
+
+        Usuario usuario = repository.findByNombreIgnoreCase(identificador)
+                .orElseThrow(() -> new ReglaNegocio("Usuario no encontrado"));
+
+        if (dto.nombre() != null && !dto.nombre().isBlank()) {
+            usuario.setNombre(dto.nombre().trim());
+        }
+
+        if (dto.password() != null && !dto.password().isBlank()) {
+            usuario.setContrasenya(passwordEncoder.encode(dto.password()));
+        }
+
+        repository.save(usuario);
+
+        return jwtService.generar(usuario);
     }
 
 }
