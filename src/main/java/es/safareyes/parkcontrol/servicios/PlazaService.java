@@ -1,5 +1,7 @@
 package es.safareyes.parkcontrol.servicios;
 
+import es.safareyes.parkcontrol.conversores.PlazaMapper;
+import es.safareyes.parkcontrol.dtos.request.ActualizarPlazaDTO;
 import es.safareyes.parkcontrol.dtos.request.CrearNuevaPlazaDTO;
 import es.safareyes.parkcontrol.dtos.PlazasOcupacionDTO;
 import es.safareyes.parkcontrol.exceptions.ElementoNoEncontrado;
@@ -22,6 +24,7 @@ import java.util.function.Predicate;
 public class PlazaService {
 
     private IPlazaRepository repository;
+    private PlazaMapper mapper;
 
     public Plaza consultarPlazaPorId(Integer id) {
         return repository.findById(id).orElseThrow(() -> new ElementoNoEncontrado("No se encuentra la plaza"));
@@ -105,17 +108,33 @@ public class PlazaService {
     }
 
     public void crearNuevaPlaza(CrearNuevaPlazaDTO dto) {
+        Plaza plaza = mapper.toEntity(dto);
+        plaza.setNumero((int) (repository.findMaxNumero() + 1));
+        plaza.setEstado(EstadoPlaza.LIBRE);
+        repository.save(plaza);
+    }
 
-        if (repository.existsByNumero(dto.numero())) {
-            throw new ReglaNegocio("Ya existe una plaza con el número " + dto.numero());
+    public String actualizarPlaza(Integer id, ActualizarPlazaDTO dto) {
+
+        Plaza plaza = repository.findById(id)
+                .orElseThrow(() -> new ReglaNegocio("Plaza no encontrada"));
+
+        mapper.actualizar(plaza, dto);
+        repository.save(plaza);
+
+        return "Plaza actualizada correctamente";
+    }
+
+    public String eliminarPlaza(Integer id) {
+        Plaza plaza = repository.findById(id)
+                .orElseThrow(() -> new ReglaNegocio("Plaza no encontrada"));
+
+        if (plaza.getEstado() == EstadoPlaza.OCUPADA) {
+            throw new ReglaNegocio("No se puede eliminar una plaza ocupada");
         }
 
-        Plaza plaza = new Plaza();
-        plaza.setNumero(dto.numero());
-        plaza.setPlanta(dto.planta());
-        plaza.setTipo(dto.tipo());
-        plaza.setEstado(dto.estado());
-        repository.save(plaza);
+        repository.delete(plaza);
+        return "Plaza eliminada correctamente";
     }
 
     public void bloquearPlaza(Integer id) {

@@ -1,5 +1,6 @@
 package es.safareyes.parkcontrol.controladores;
 
+import es.safareyes.parkcontrol.dtos.request.ActualizarPlazaDTO;
 import es.safareyes.parkcontrol.dtos.request.CrearNuevaPlazaDTO;
 import es.safareyes.parkcontrol.dtos.PlazasOcupacionDTO;
 import es.safareyes.parkcontrol.exceptions.ReglaNegocio;
@@ -7,6 +8,7 @@ import es.safareyes.parkcontrol.modelos.EstadoPlaza;
 import es.safareyes.parkcontrol.modelos.Plaza;
 import es.safareyes.parkcontrol.modelos.TipoPlaza;
 import es.safareyes.parkcontrol.servicios.PlazaService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -33,8 +35,20 @@ public class PlazaController {
 
     // POST 3
     @PostMapping
-    public void crearNuevaPlaza(@RequestBody CrearNuevaPlazaDTO dto) {
+    public void crearNuevaPlaza(@Valid @RequestBody CrearNuevaPlazaDTO dto) {
         service.crearNuevaPlaza(dto);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<String> actualizarPlaza(
+            @PathVariable Integer id,
+            @Valid @RequestBody ActualizarPlazaDTO dto) {
+        return ResponseEntity.ok(service.actualizarPlaza(id, dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> eliminarPlaza(@PathVariable Integer id) {
+        return ResponseEntity.ok(service.eliminarPlaza(id));
     }
 
     // PATCH 4

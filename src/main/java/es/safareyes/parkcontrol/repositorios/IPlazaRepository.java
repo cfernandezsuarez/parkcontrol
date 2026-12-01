@@ -55,4 +55,7 @@ public interface IPlazaRepository extends JpaRepository<Plaza, Integer> {
     boolean existsByNumero(Integer numero);
 
     List<Plaza> findByPlantaOrderByNumeroAsc(Integer planta);
+
+    @Query("SELECT COALESCE(MAX(p.numero), 0) FROM Plaza p")
+    int findMaxNumero();
 }

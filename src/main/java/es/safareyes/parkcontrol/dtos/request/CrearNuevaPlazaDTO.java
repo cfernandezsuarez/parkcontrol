@@ -6,12 +6,9 @@ import jakarta.validation.constraints.NotNull;
 
 public record CrearNuevaPlazaDTO (
 
-    @NotNull(message = "El numero de la plaza es obligatoria")
-    Integer numero,
-
+    @NotNull(message = "La planta es obligatoria")
     Integer planta,
 
-    TipoPlaza tipo,
+    TipoPlaza tipo
 
-    EstadoPlaza estado
 ){}
