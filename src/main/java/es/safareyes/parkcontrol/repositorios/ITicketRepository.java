@@ -36,9 +36,10 @@ public interface ITicketRepository extends JpaRepository<Ticket, Integer> {
             Pageable pageable
             );
 
-    @Query("SELECT t FROM Ticket t WHERE (:estado IS NULL OR t.estado = :estado) AND (:precioMin IS NULL OR t.importe >= :precioMin) AND (:precioMax IS NULL OR t.importe <= :precioMax) AND (:minutosMin IS NULL OR t.minutosTotales >= :minutosMin) AND (:minutosMax IS NULL OR t.minutosTotales <= :minutosMax)")
+    @Query("SELECT t FROM Ticket t WHERE (:estado IS NULL OR t.estado = :estado) AND (:matricula IS NULL OR t.matricula LIKE CONCAT('%', :matricula, '%')) AND (:precioMin IS NULL OR t.importe >= :precioMin) AND (:precioMax IS NULL OR t.importe <= :precioMax) AND (:minutosMin IS NULL OR t.minutosTotales >= :minutosMin) AND (:minutosMax IS NULL OR t.minutosTotales <= :minutosMax)")
     Page<Ticket> todosLosTickets(
             @Param("estado") EstadoTicket estado,
+            @Param("matricula") String matricula,
             @Param("precioMin") BigDecimal precioMin,
             @Param("precioMax") BigDecimal precioMax,
             @Param("minutosMin") Integer minutosMin,

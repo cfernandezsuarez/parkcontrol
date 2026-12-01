@@ -55,6 +55,7 @@ public class TicketController {
     @GetMapping
     public ResponseEntity<Page<TicketAbonadoResponse>> obtenerMisTickets(
             @RequestParam(required = false) EstadoTicket estado,
+            @RequestParam(required = false) String matricula,
             @RequestParam(required = false) BigDecimal precioMin,
             @RequestParam(required = false) BigDecimal precioMax,
             @RequestParam(required = false) Integer minutosMin,
@@ -67,7 +68,7 @@ public class TicketController {
         Boolean esAbonado = authentication.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_ABONADO"));
 
-        return ResponseEntity.ok(service.obtenerMisTickets(authentication.getName(), esAbonado, estado, precioMin, precioMax, minutosMin, minutosMax, page, size));
+        return ResponseEntity.ok(service.obtenerMisTickets(authentication.getName(), esAbonado, estado, matricula, precioMin, precioMax, minutosMin, minutosMax, page, size));
     }
 
     // GET 12

@@ -140,7 +140,7 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public Page<TicketAbonadoResponse> obtenerMisTickets(String nombreUsuario, Boolean esAbonado, EstadoTicket estado, BigDecimal precioMin, BigDecimal precioMax, Integer minutosMin, Integer minutosMax, int page, int size) {
+    public Page<TicketAbonadoResponse> obtenerMisTickets(String nombreUsuario, Boolean esAbonado, EstadoTicket estado, String matricula, BigDecimal precioMin, BigDecimal precioMax, Integer minutosMin, Integer minutosMax, int page, int size) {
 
         Pageable pageable = PageRequest.of(page, size);
 
@@ -164,7 +164,7 @@ public class TicketService {
 
         } else {
             return repository.todosLosTickets(
-                    estado, precioMin, precioMax, minutosMin, minutosMax, pageable
+                    estado, matricula, precioMin, precioMax, minutosMin, minutosMax, pageable
             ).map(t -> ticketMapper.toAbonadoDto(t));
         }
     }
