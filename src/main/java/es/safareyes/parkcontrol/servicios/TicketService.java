@@ -163,8 +163,9 @@ public class TicketService {
             }
 
         } else {
+            Integer estadoInt = estado != null ? estado.ordinal() : null;
             return repository.todosLosTickets(
-                    estado, matricula, precioMin, precioMax, minutosMin, minutosMax, pageable
+                    estadoInt, matricula, precioMin, precioMax, minutosMin, minutosMax, pageable
             ).map(t -> ticketMapper.toAbonadoDto(t));
         }
     }

@@ -36,16 +36,34 @@ public interface ITicketRepository extends JpaRepository<Ticket, Integer> {
             Pageable pageable
             );
 
-    @Query("SELECT t FROM Ticket t WHERE (:estado IS NULL OR t.estado = :estado) AND (:matricula IS NULL OR t.matricula LIKE CONCAT('%', :matricula, '%')) AND (:precioMin IS NULL OR t.importe >= :precioMin) AND (:precioMax IS NULL OR t.importe <= :precioMax) AND (:minutosMin IS NULL OR t.minutosTotales >= :minutosMin) AND (:minutosMax IS NULL OR t.minutosTotales <= :minutosMax)")
+    @Query(value = """
+                SELECT * FROM parkcontrol.ticket t
+                WHERE (:estado IS NULL OR t.estado = :estado)
+                  AND (:matricula IS NULL OR LOWER(t.matricula) LIKE LOWER(CONCAT('%', :matricula, '%')))
+                  AND (:precioMin IS NULL OR t.importe >= :precioMin)
+                  AND (:precioMax IS NULL OR t.importe <= :precioMax)
+                  AND (:minutosMin IS NULL OR t.minutos_totales >= :minutosMin)
+                  AND (:minutosMax IS NULL OR t.minutos_totales <= :minutosMax)
+                """,
+            countQuery = """
+                SELECT COUNT(*) FROM parkcontrol.ticket t
+                WHERE (:estado IS NULL OR t.estado = :estado)
+                  AND (:matricula IS NULL OR LOWER(t.matricula) LIKE LOWER(CONCAT('%', :matricula, '%')))
+                  AND (:precioMin IS NULL OR t.importe >= :precioMin)
+                  AND (:precioMax IS NULL OR t.importe <= :precioMax)
+                  AND (:minutosMin IS NULL OR t.minutos_totales >= :minutosMin)
+                  AND (:minutosMax IS NULL OR t.minutos_totales <= :minutosMax)
+                """,
+            nativeQuery = true)
     Page<Ticket> todosLosTickets(
-            @Param("estado") EstadoTicket estado,
+            @Param("estado") Integer estado,
             @Param("matricula") String matricula,
             @Param("precioMin") BigDecimal precioMin,
             @Param("precioMax") BigDecimal precioMax,
             @Param("minutosMin") Integer minutosMin,
             @Param("minutosMax") Integer minutosMax,
             Pageable pageable
-            );
+    );
 
     // GET 12
     @Query("select t.id, t.matricula, t.importe, t.importe - coalesce(t.importeDescuento, 0) from Abonado a join a.ticket t where a.id = :idAbonado order by t.id")
