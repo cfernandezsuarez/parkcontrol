@@ -27,7 +27,7 @@ public class TarifaService {
         return repository.tarifaVigente(LocalDateTime.now()).orElseThrow(() -> new ReglaNegocio("No hay tarifa vigente"));
     }
 
-    public void crearNuevaTarifa(CrearNuevaTarifaDTO dto) {
+    public String crearNuevaTarifa(CrearNuevaTarifaDTO dto) {
 
         if (repository.existsByNombre(dto.nombre())) {
             throw new ReglaNegocio("Ya existe una tarifa con el nombre " + dto.nombre());
@@ -36,6 +36,8 @@ public class TarifaService {
         Tarifa tarifa = mapper.toEntity(dto);
 
         repository.save(tarifa);
+
+        return "Tarifa creada correctamente";
     }
 
     public List<Tarifa> obtenerTarifas() {

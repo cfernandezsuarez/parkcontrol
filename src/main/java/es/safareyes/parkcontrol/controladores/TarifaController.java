@@ -22,8 +22,8 @@ public class TarifaController {
 
     // POST 6
     @PostMapping
-    public void crearNuevaTarifa(@RequestBody CrearNuevaTarifaDTO dto) {
-        service.crearNuevaTarifa(dto);
+    public ResponseEntity<String> crearNuevaTarifa(@RequestBody CrearNuevaTarifaDTO dto) {
+        return ResponseEntity.ok(service.crearNuevaTarifa(dto));
     }
 
     // GET 5
