@@ -2,6 +2,7 @@ package es.safareyes.parkcontrol.servicios;
 
 import es.safareyes.parkcontrol.conversores.TicketMapper;
 import es.safareyes.parkcontrol.dtos.CalculoCobro;
+import es.safareyes.parkcontrol.dtos.request.ActualizarTicketDTO;
 import es.safareyes.parkcontrol.dtos.request.AplicarDescuentoRequest;
 import es.safareyes.parkcontrol.dtos.request.PagarTicketRequest;
 import es.safareyes.parkcontrol.dtos.response.*;
@@ -262,5 +263,25 @@ public class TicketService {
         }
 
         return ticketMapper.toDetalleDto(ticket);
+    }
+
+    public String actualizarTicket(Integer id, ActualizarTicketDTO dto) {
+
+        Ticket ticket = repository.findById(id)
+                .orElseThrow(() -> new ElementoNoEncontrado("No se encuentra el ticket"));
+
+        ticketMapper.actualizar(ticket, dto);
+
+        return "Ticket actualizado correctamente";
+    }
+
+    public String eliminarTicket(Integer id) {
+
+        Ticket ticket = repository.findById(id)
+                .orElseThrow(() -> new ElementoNoEncontrado("No se encuentra el ticket"));
+
+        repository.delete(ticket);
+
+        return "Ticket eliminado correctamente";
     }
 }

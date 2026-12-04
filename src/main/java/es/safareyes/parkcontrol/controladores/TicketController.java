@@ -1,5 +1,6 @@
 package es.safareyes.parkcontrol.controladores;
 
+import es.safareyes.parkcontrol.dtos.request.ActualizarTicketDTO;
 import es.safareyes.parkcontrol.dtos.request.AplicarDescuentoRequest;
 import es.safareyes.parkcontrol.dtos.request.PagarTicketRequest;
 import es.safareyes.parkcontrol.dtos.request.TicketEntradaRequest;
@@ -78,6 +79,21 @@ public class TicketController {
             Authentication authentication
     ) {
         return ResponseEntity.ok(service.obtenerDetalleTicket(id, authentication));
+    }
+
+    @PatchMapping("{id}")
+    public ResponseEntity<String> actualizarTicket(
+            @PathVariable(name = "id") Integer id,
+            ActualizarTicketDTO dto
+    ) {
+        return ResponseEntity.ok(service.actualizarTicket(id, dto));
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<String> eliminarTicket(
+            @PathVariable(name = "id") Integer id
+    ) {
+        return ResponseEntity.ok(service.eliminarTicket(id));
     }
 
 }

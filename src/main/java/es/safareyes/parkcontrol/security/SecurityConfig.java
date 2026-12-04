@@ -85,7 +85,8 @@ public class SecurityConfig {
                         // 3. RUTAS DE ADMIN Y OPERADOR
                         // ==========================================
                         .requestMatchers(HttpMethod.PATCH,
-                                "/plazas/*/estado"
+                                "/plazas/*/estado",
+                                "/tickets/{id}"
                         ).hasAnyRole("ADMIN", "OPERADOR")
 
                         .requestMatchers(HttpMethod.POST,
