@@ -134,8 +134,8 @@ public class TicketService {
             throw new ReglaNegocio("No se puede superar los 180 minutos de descuento por ticket.");
         }
 
-        promocion.setTicket(ticket);
-        promocionRepository.save(promocion);
+        ticket.getPromociones().add(promocion);
+        repository.save(ticket);
 
         return new PromocionAplicadaResponse(ticket.getId(), promocion.getNombre(), promocion.getMinDescuento(), nuevosMinutos);
     }

@@ -87,7 +87,7 @@ public interface ITicketRepository extends JpaRepository<Ticket, Integer> {
     @Query("SELECT t FROM Ticket t WHERE t.matricula = :matricula AND t.estado = EstadoTicket.ABIERTO")
     Optional<Ticket> findByMatriculaAndEstado(@Param("matricula") String matricula, @Param("estado") EstadoTicket estado);
 
-    @Query("SELECT COALESCE(SUM(p.minDescuento), 0) FROM Promocion p WHERE p.ticket.id = :idTicket")
+    @Query("SELECT COALESCE(SUM(p.minDescuento), 0) FROM Promocion p JOIN p.tickets t WHERE t.id = :idTicket")
     Integer minutosDescuentoAcumulados(@Param("idTicket") Integer idTicket);
 
     boolean existsByTarifaId(Integer tarifaId);

@@ -20,7 +20,7 @@ public class UsuarioController {
 
     private UsuarioService service;
 
-    @PostMapping("/registro")
+    @PostMapping("/register")
     public void registrarUsuario(@RequestBody UsuarioDTO dto) {
         service.registroUsuario(dto);
     }

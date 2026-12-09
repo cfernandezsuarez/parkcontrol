@@ -35,9 +35,15 @@ create table if not exists promocion (
     id serial primary key,
     nombre varchar not null,
     min_descuento int not null,
-    tipo int not null,
-    id_ticket int,
-    constraint fk_promocion_ticket foreign key (id_ticket) references ticket(id)
+    tipo int not null
+);
+
+create table if not exists promocion_ticket (
+    id_promocion int not null,
+    id_ticket int not null,
+    primary key (id_promocion, id_ticket),
+    constraint fk_promocion_ticket_promocion foreign key (id_promocion) references promocion(id) on delete cascade,
+    constraint fk_promocion_ticket_ticket foreign key (id_ticket) references ticket(id) on delete cascade
 );
 
 create table if not exists abonado (
@@ -197,12 +203,20 @@ INSERT INTO ticket (hora_entrada, hora_salida, minutos_totales, estado, importe,
 
 
 -- 7. PROMOCIONES (Apuntan a tickets reales de la tabla)
-INSERT INTO promocion (nombre, min_descuento, tipo, id_ticket) VALUES
-    ('Descuento Bienvenida',      15, 0,  2),
-    ('Promo Fin de Semana',       20, 1,  4),
-    ('Descuento Abonado',         25, 2,  5),
-    ('Promo Nocturna',            10, 0,  1),
-    ('Descuento Fidelidad',       20, 2,  3);
+INSERT INTO promocion (nombre, min_descuento, tipo) VALUES
+    ('GIMNASIO',      60, 0),
+    ('CINE',       120, 1),
+    ('Descuento Abonado',         25, 2),
+    ('Promo Nocturna',            10, 0),
+    ('Descuento Fidelidad',       20, 2);
+
+-- Relación promoción ↔ ticket (antes estaba en promocion.id_ticket)
+INSERT INTO promocion_ticket (id_promocion, id_ticket) VALUES
+    (1, 2),  -- Descuento Bienvenida → ticket 2
+    (2, 4),  -- Promo Fin de Semana → ticket 4
+    (3, 5),  -- Descuento Abonado → ticket 5
+    (4, 1),  -- Promo Nocturna → ticket 1
+    (5, 3);  -- Descuento Fidelidad → ticket 3
 
 -- 8. TICKETS DE ABONADOS
 -- Relacionamos los tickets históricos con sus abonados

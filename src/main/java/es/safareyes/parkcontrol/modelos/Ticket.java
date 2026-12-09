@@ -54,7 +54,13 @@ public class Ticket {
     @JoinColumn(name = "id_plaza")
     private Plaza plaza;
 
-    @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
+    @ManyToMany
+    @JoinTable(
+            schema = "parkcontrol",
+            name = "promocion_ticket",
+            joinColumns = @JoinColumn(name = "id_ticket"),
+            inverseJoinColumns = @JoinColumn(name = "id_promocion")
+    )
     private List<Promocion> promociones;
 
     @ManyToMany(fetch = FetchType.LAZY)

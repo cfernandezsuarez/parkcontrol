@@ -3,6 +3,8 @@ package es.safareyes.parkcontrol.modelos;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Table(schema = "parkcontrol", name = "promocion")
 @Getter
@@ -27,7 +29,6 @@ public class Promocion {
     @Enumerated(EnumType.ORDINAL)
     private TipoPromocion tipo;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_ticket")
-    private Ticket ticket;
+    @ManyToMany(mappedBy = "promociones")
+    private List<Ticket> tickets;
 }

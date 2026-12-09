@@ -15,9 +15,9 @@ public interface IPromocionRepository extends JpaRepository<Promocion, Integer> 
     @Query("select p from Promocion p")
     List<Promocion> catalogoPromociones();
 
-    @Query("SELECT COUNT(p) > 0 FROM Promocion p WHERE p.ticket.id = :idTicket AND p.id = :idPromocion")
+    @Query("SELECT COUNT(p) > 0 FROM Promocion p JOIN p.tickets t WHERE t.id = :idTicket AND p.id = :idPromocion")
     boolean existePromocionEnTicket(@Param("idTicket") Integer idTicket, @Param("idPromocion") Integer idPromocion);
 
-    @Query("SELECT p FROM Promocion p WHERE p.ticket.id = :idTicket")
+    @Query("SELECT p FROM Promocion p JOIN p.tickets t WHERE t.id = :idTicket")
     List<Promocion> findPromocionesByTicket(@Param("idTicket") Integer idTicket);
 }
