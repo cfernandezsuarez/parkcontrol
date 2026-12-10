@@ -39,7 +39,7 @@ public class ErrorController {
 
     @ExceptionHandler(MatriculaInvalida.class)
     public ProblemDetail matriculaInvalida(MatriculaInvalida e) {
-        return construir(HttpStatus.NOT_FOUND, "Regla de negocio no cumplida", e.getMessage());
+        return construir(HttpStatus.BAD_REQUEST, "Matrícula inválida", e.getMessage());
     }
 
     @ExceptionHandler(SinPlazasLibres.class)
