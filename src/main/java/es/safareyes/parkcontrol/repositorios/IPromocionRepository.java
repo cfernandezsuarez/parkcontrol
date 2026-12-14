@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface IPromocionRepository extends JpaRepository<Promocion, Integer> {
@@ -20,4 +21,6 @@ public interface IPromocionRepository extends JpaRepository<Promocion, Integer> 
 
     @Query("SELECT p FROM Promocion p JOIN p.tickets t WHERE t.id = :idTicket")
     List<Promocion> findPromocionesByTicket(@Param("idTicket") Integer idTicket);
+
+    Optional<Promocion> findByNombre(String nombre);
 }

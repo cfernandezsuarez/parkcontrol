@@ -23,7 +23,7 @@ public class ErrorController {
 
     @ExceptionHandler(ReglaNegocio.class)
     public ProblemDetail reglaNegocio(ReglaNegocio e) {
-        return construir(HttpStatus.NOT_FOUND, "Regla de negocio no cumplida", e.getMessage());
+        return construir(HttpStatus.UNPROCESSABLE_ENTITY, "Regla de negocio no cumplida", e.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -54,6 +54,16 @@ public class ErrorController {
 
     @ExceptionHandler(ConflictoMatricula.class)
     public ProblemDetail matriculaTicket(ConflictoMatricula e) {
+        return construir(HttpStatus.valueOf(409), "Regla de negocio no cumplida", e.getMessage());
+    }
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ProblemDetail recursoNoEncotrado(RecursoNoEncontradoException e) {
+        return construir(HttpStatus.valueOf(404), "Regla de negocio no cumplida", e.getMessage());
+    }
+
+    @ExceptionHandler(ConflictoException.class)
+    public ProblemDetail conflicto(ConflictoException e) {
         return construir(HttpStatus.valueOf(409), "Regla de negocio no cumplida", e.getMessage());
     }
 
